@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>@poteto AI 深度对话提示词工作台 · Prompt Playbook</title>
-  <meta name="description" content="整理自 @poteto「如何与 AI 深度对话」全网原话与 Prompt 心法拆解，支持原地编辑占位符、搜索筛选与一键复制。" />
+  <meta name="description" content="整理自 @poteto「如何与 AI 深度对话」与 pstack 工程实践：含 16 条实战 Prompt 模板、7 条高频工程原则魔法后缀与原版 15 条心法，支持原地编辑占位符、原则拼接与一键复制。" />
   <style>
     :root {
       --bg-base: #090C14;
@@ -32,6 +32,8 @@
       --amber-soft: rgba(251, 191, 36, 0.14);
       --violet: #A78BFA;
       --violet-soft: rgba(167, 139, 250, 0.14);
+      --rose: #FB7185;
+      --rose-soft: rgba(251, 113, 133, 0.14);
 
       --radius-lg: 18px;
       --radius-md: 12px;
@@ -237,6 +239,13 @@
       font-size: 12.5px;
     }
 
+    .btn-xs {
+      min-height: 28px;
+      padding: 0 9px;
+      font-size: 11.5px;
+      border-radius: 6px;
+    }
+
     /* 筛选栏 */
     .filter-bar {
       position: sticky;
@@ -361,6 +370,150 @@
       background: var(--accent-soft);
       border-color: var(--border-accent);
       color: var(--accent);
+    }
+
+    /* 工程原则魔法后缀拼接区 */
+    .principles-panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--inset-highlight), var(--shadow-card);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      margin-bottom: 24px;
+    }
+
+    .principles-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .principles-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .principles-heading h2 {
+      margin: 0;
+      font-size: 16.5px;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+    }
+
+    .principles-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 10px;
+    }
+
+    .principle-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      cursor: pointer;
+      transition: border-color var(--transition-fast), background-color var(--transition-fast), transform var(--transition-fast);
+      user-select: none;
+    }
+
+    .principle-card:hover {
+      border-color: var(--border-strong);
+      background: rgba(255, 255, 255, 0.045);
+    }
+
+    .principle-card:focus-visible {
+      outline: none;
+      border-color: var(--border-accent);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+    }
+
+    .principle-card.selected {
+      border-color: var(--border-accent);
+      background: rgba(56, 189, 248, 0.085);
+      box-shadow: inset 0 1px 0 rgba(56, 189, 248, 0.16);
+    }
+
+    .principle-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .principle-check-title {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .principle-check {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.04);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: transparent;
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+    }
+
+    .principle-card.selected .principle-check {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--bg-base);
+    }
+
+    .principle-titles {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .principle-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .principle-slug {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      opacity: 0.9;
+      word-break: break-all;
+    }
+
+    .principle-clause {
+      margin: 0;
+      font-size: 12.2px;
+      color: var(--text-secondary);
+      line-height: 1.55;
     }
 
     /* 分区标题 */
@@ -491,6 +644,18 @@
       background: var(--violet-soft);
       color: var(--violet);
       border-color: rgba(167, 139, 250, 0.28);
+    }
+
+    .cat-debug {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: rgba(52, 211, 153, 0.28);
+    }
+
+    .cat-quality {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border-color: rgba(251, 113, 133, 0.28);
     }
 
     .cat-high {
@@ -761,6 +926,7 @@
         padding: 20px 16px;
       }
 
+      .principles-grid,
       .cards-grid {
         grid-template-columns: 1fr;
       }
@@ -801,7 +967,7 @@
           <div class="badge-row">
             <span class="pill-tag accent"><span class="dot-pulse" aria-hidden="true"></span>即开即用 Prompt 工作台</span>
             <span class="pill-tag">@poteto（Grok Bot / 前 Cursor）</span>
-            <span class="pill-tag">原图整理：@suoha_ai</span>
+            <span class="pill-tag">pstack 高频扩展版</span>
           </div>
           <h1>如何与 AI 深度对话 · 提示词文档与一键复制库</h1>
           <p class="philosophy">
@@ -836,14 +1002,35 @@
         <button type="button" class="seg-btn active" data-filter="all">全部模板</button>
         <button type="button" class="seg-btn" data-filter="align">动手前对齐</button>
         <button type="button" class="seg-btn" data-filter="deep">深度拆解</button>
+        <button type="button" class="seg-btn" data-filter="debug">调研与排障</button>
+        <button type="button" class="seg-btn" data-filter="quality">架构与收口</button>
         <button type="button" class="seg-btn" data-filter="high">高上限与原型</button>
+        <button type="button" class="seg-btn" data-filter="principles">工程原则后缀</button>
         <button type="button" class="seg-btn" data-filter="wisdom">原版 15 条心法</button>
       </div>
     </section>
 
+    <section id="principlesSection" class="principles-panel" aria-label="高频工程原则魔法后缀">
+      <div class="principles-top">
+        <div class="principles-heading">
+          <h2>高频工程原则「魔法后缀」</h2>
+          <span class="pill-tag" id="principlesCount">7 条</span>
+          <span class="pill-tag accent hidden" id="selectedPrinciplesBadge">已选 0 条 · 复制模板时自动追加</span>
+        </div>
+        <div class="principles-actions">
+          <button type="button" class="btn btn-sm" id="presetPrinciplesBtn">推荐组合（4 条）</button>
+          <button type="button" class="btn btn-sm btn-primary" id="copyPrinciplesBtn" disabled>
+            <span>复制已选后缀</span>
+          </button>
+          <button type="button" class="btn btn-sm" id="clearPrinciplesBtn" disabled>清空</button>
+        </div>
+      </div>
+      <div class="principles-grid" id="principlesGrid"></div>
+    </section>
+
     <section id="templatesSection">
       <div class="section-head">
-        <h2 class="section-title">即拿即用 Prompt 模板 <span class="pill-tag" id="templateCount">9 条</span></h2>
+        <h2 class="section-title">即拿即用 Prompt 模板 <span class="pill-tag" id="templateCount">16 条</span></h2>
         <span class="section-sub">支持在文本框内直接替换 <code>[占位符]</code>，再点击一键复制</span>
       </div>
       <div class="cards-grid" id="cardsGrid"></div>
@@ -976,7 +1163,115 @@
           desc: "停止纯文字空转对抗评审，直接并行写出 2–3 个可运行原型跑实验。",
           tags: ["原型", "并行", "实验拍板"],
           prompt: "不要对没有代码的抽象计划做多轮假想评审。请针对 [需要解决的问题]，直接并行写出 2–3 个可运行的最小原型（不同技术路径），凡是能用实验或基准测试验证的结论请你直接跑出实测数据，我只根据真实结果做最终品味拍板。"
+        },
+        {
+          id: 10,
+          category: "debug",
+          categoryLabel: "调研与排障",
+          title: "先复现再修复（Repro First · Bug 根治）",
+          desc: "先用失败用例锁定现场，再沿调用链修根因，最后用同一用例证通过。",
+          tags: ["repro", "bug", "复现", "排障", "根因"],
+          prompt: "关于 [粘贴报错现象 / 复现路径 / 相关模块]：\n禁止先猜原因或直接修改业务代码，严格按以下顺序执行：\n1. 先复现：写出最小可复现测试或脚本并实际运行，贴出失败的原始输出，证明已稳定抓到问题；\n2. 查根因：基于复现现场沿真实调用链定位根本原因（给出文件路径与行号），说明为何发生而非复述表层报错；\n3. 修根因：直接修复根因，禁止用局部 if 特判或吞异常掩盖症状；\n4. 证通过：用同一个复现用例重新运行，贴出通过的原始输出。"
+        },
+        {
+          id: 11,
+          category: "debug",
+          categoryLabel: "调研与排障",
+          title: "只读调用链追踪 /how",
+          desc: "禁止改代码，强迫 AI 读源码并附文件路径与行号还原真实执行链。",
+          tags: ["how", "只读", "调用链", "调研", "行号"],
+          prompt: "【只读模式：禁止修改任何文件】\n请追踪 [目标功能 / 接口 / 状态流转] 在代码库中的真实运行时路径，按以下结构输出：\n1. 入口到出口的完整调用链（含关键分支、异步边界与状态读写），每一步必须附真实 `文件路径:行号` 证据；\n2. 核心数据结构在各层的形态变化与所有权归属；\n3. 隐性副作用、外部依赖与高风险边界条件。\n禁止根据文件命名或常见惯例猜测实现；未实际读到的分支请明确标注。"
+        },
+        {
+          id: 12,
+          category: "debug",
+          categoryLabel: "调研与排障",
+          title: "设计动机与历史取舍溯源 /why",
+          desc: "动手重构前先查清当初为什么这样写，区分确凿事实与推断。",
+          tags: ["why", "只读", "权衡", "历史", "不变量"],
+          prompt: "【只读模式：禁止修改文件或急着提重构方案】\n请解释 [目标模块 / 设计决策 / 看似反直觉的实现] 为什么被设计成现在这样：\n1. 原始动机与历史背景（优先核查代码上下文、git 提交记录与调用方约束）；\n2. 它在做哪项取舍（换取了什么收益，主动放弃了什么）；\n3. 它暗中保护的不变量与隐性前提——哪些前提一旦失效，这个设计才应该被推翻；\n4. 明确区分「有代码或提交记录佐证的事实」与「基于上下文的推断」，不要把猜测当结论。"
+        },
+        {
+          id: 13,
+          category: "quality",
+          categoryLabel: "架构与收口",
+          title: "架构多形态草图 /architect",
+          desc: "写代码前给出 2–3 种本质不同的状态归属与接口签名（Shape/Signature）权衡。",
+          tags: ["architect", "架构", "签名", "状态归属", "方案对比"],
+          prompt: "针对 [需求或重构目标]，在写任何代码前，先做架构多形态对比：\n1. 影响面测绘：列出所有受影响的现有模块、数据流与外部契约（附真实文件位置）；\n2. 给出 2–3 种本质不同的设计形态（不要给同一思路的微调版），每种写清：\n   - 状态归属与单一事实源（谁拥有状态、谁只读）\n   - 核心数据结构形态（Shape）与关键接口签名（Signature）\n   - 删掉/简化的部分 vs 新增的复杂度\n   - 失败模式、迁移成本与主要代价\n3. 给出你的首选推荐与明确取舍理由。先不要动手改代码，等我拍板后再实现。"
+        },
+        {
+          id: 14,
+          category: "quality",
+          categoryLabel: "架构与收口",
+          title: "去“AI 味”文本清洗 /unslop",
+          desc: "剥离文档、PR 与方案中的空话套话、模板腔与冗余格式，保留全部硬信息。",
+          tags: ["unslop", "去AI味", "文档", "润色", "文案"],
+          prompt: "请对下面这段 [文档 / PR 描述 / 方案说明 / 文案] 执行去“AI 味”清洗：\n1. 删掉所有空话、客套开场、自我表扬、无效总结，以及“值得注意的是 / 综上 / 旨在 / 赋能 / 深入探讨 / 首先…其次…最后”等 AI 模板腔；\n2. 砍掉伪对称排比、堆砌形容词、冗余加粗与滥用破折号，改用短句和具体动词；\n3. 保留全部技术事实、量化数据、边界条件与核心判断，做到信息量不减、字数明显压缩；\n4. 直接输出清洗后的终稿，不要附带修改说明。\n\n[在此粘贴待清洗文本]"
+        },
+        {
+          id: 15,
+          category: "quality",
+          categoryLabel: "架构与收口",
+          title: "清理废话注释 /no-comments",
+          desc: "删掉复述代码 What 的噪音注释与死代码，只保留解释 Why 的高价值注释。",
+          tags: ["no-comments", "注释", "代码清理", "Review"],
+          prompt: "请审查 [当前变更 diff / 指定文件路径] 中的所有注释并执行清理：\n1. 删除一切复述代码在做什么（What）的注释、无意义的章节分隔线、变更日志式注释，以及被注释掉的死代码；\n2. 仅保留解释“为什么这样写（Why）”的高价值注释（如隐性不变量、外部协议怪癖、刻意反直觉的性能或并发权衡）；\n3. 若某段代码不加注释就看不懂，优先通过更清晰的命名或简化结构让代码自解释，而不是堆砌注释；\n4. 清理完成后列出保留的注释清单，并逐条说明为何不可删。"
+        },
+        {
+          id: 16,
+          category: "quality",
+          categoryLabel: "架构与收口",
+          title: "交作业取证模板 /show-me-your-work",
+          desc: "强制按改动清单、实跑原始输出、验收对照与未覆盖风险交付，杜绝口头声称已修好。",
+          tags: ["show-me-your-work", "取证", "验收", "证据", "交付"],
+          prompt: "不要只回复“已完成”或“已修复”。请严格按以下格式提交可审计的交付证据：\n1. 改动与决策清单：列出修改的文件路径、核心改动点，以及每个非平凡决策的取舍理由；\n2. 实跑验证证据：逐条贴出实际执行的命令与关键原始输出（含退出码、测试结果、构建日志或实测数据）；\n3. 验收对照：逐项核对任务目标与完成标准（Pass / Fail）；\n4. 未覆盖风险与盲区：明确说明哪些场景未实测、依赖哪些前提假设或存在哪些潜在副作用。\n凡未实际运行的验证项，必须如实标注“未运行”，禁止推断或口头保证通过。"
         }
+      ];
+
+      const PRINCIPLES = [
+        {
+          slug: "subtract-before-you-add",
+          title: "先减法再加法",
+          clause: "[先减法再加法] 新增代码前，先删死代码、冗余包装层和过时兼容分支；能靠删除分支或参数解决的，绝不写新代码。"
+        },
+        {
+          slug: "prove-it-works",
+          title: "拿出实跑证据",
+          clause: "[拿出实跑证据] 编译通过不算完成，必须实跑验证命令并贴出原始输出，严禁口头宣称“已修好”。"
+        },
+        {
+          slug: "fix-root-causes",
+          title: "直修根因，拒绝创可贴",
+          clause: "[直修根因] 禁止用局部特判、空 catch 或假默认值掩盖症状；沿真实调用链修根因并顺查同类隐患。"
+        },
+        {
+          slug: "type-system-discipline",
+          title: "类型系统约束",
+          clause: "[类型系统约束] 在系统边界校验外部输入，在内部用收窄类型/联合类型让非法状态无法构造，拒绝满屏可选字段与零散判空。"
+        },
+        {
+          slug: "test-behavior-not-implementation",
+          title: "测行为不测实现",
+          clause: "[测行为不测实现] 只断言调用方可观测的输出与状态变化，不锁死内部私有方法或调用顺序，确保重构不误伤测试。"
+        },
+        {
+          slug: "encode-lessons-in-structure",
+          title: "经验固化进结构",
+          clause: "[经验固化进结构] 同一坑踩第二次时，不要只补文档或注释；优先写成强类型、Lint 规则、目录边界或自动校验。"
+        },
+        {
+          slug: "minimize-reader-load",
+          title: "最小化读者负荷",
+          clause: "[最小化读者负荷] 压平只有一个调用方的透传封装与无意义抽象，缩小可变状态作用域，让入口到结果一眼看穿。"
+        }
+      ];
+
+      const RECOMMENDED_PRINCIPLES = [
+        "subtract-before-you-add",
+        "fix-root-causes",
+        "type-system-discipline",
+        "prove-it-works"
       ];
 
       const PILLARS = [
@@ -1102,16 +1397,26 @@
         }
       ];
 
+      function buildPrinciplesSuffix(ids) {
+        const picked = PRINCIPLES.filter(function (p) {
+          return ids.has(p.slug);
+        });
+        if (picked.length === 0) return "";
+        return "附加工程原则约束：\n" + picked.map(function (p) {
+          return "- " + p.clause;
+        }).join("\n");
+      }
+
       function buildFullMarkdown() {
         const lines = [
           "# @poteto「如何与 AI 深度对话」提示词文档与实战模板库",
           "",
-          "> **来源整理**：@poteto（lauren · Grok Bot / 前 Cursor）推文与指南全汇 · 图文整理 @suoha_ai",
+          "> **来源整理**：@poteto（lauren · Grok Bot / 前 Cursor）推文与 pstack 指南全汇",
           "> **核心底层哲学**：随着 AI 越来越强大，它能做的事呈指数级暴增；真正拉开差距的是你懂不懂怎么跟机器对话——敢提“妄想级”目标、动手前先让 AI 复述对齐、最后把踩坑固化进代码而非写进冗余规则，每次对话都能反向学到海量知识。",
           "",
           "---",
           "",
-          "## 一、即拿即用 Prompt 模板库（9 条实战模板）",
+          "## 一、即拿即用 Prompt 模板库（16 条实战模板）",
           ""
         ];
 
@@ -1124,7 +1429,15 @@
           lines.push("");
         });
 
-        lines.push("---", "", "## 二、原图五大板块 · 15 条完整原话与心法归档", "");
+        lines.push("---", "", "## 二、高频工程原则「魔法后缀」（7 条精选）", "");
+
+        PRINCIPLES.forEach(function (p, i) {
+          lines.push((i + 1) + ". **`" + p.slug + "`（" + p.title + "）**");
+          lines.push("   - " + p.clause);
+        });
+        lines.push("");
+
+        lines.push("---", "", "## 三、原图五大板块 · 15 条完整原话与心法归档", "");
 
         PILLARS.forEach(function (p) {
           lines.push("### " + p.title + "（" + p.badge + "）");
@@ -1138,7 +1451,7 @@
         lines.push(
           "---",
           "",
-          "## 三、好 Prompt 与工程固化速查清单",
+          "## 四、好 Prompt 与工程固化速查清单",
           "",
           "1. **明确目标**：要结果，不微操 AI 步骤。",
           "2. **可检验标准**：Pass/Fail 客观条件，不写“优化一下”。",
@@ -1150,6 +1463,14 @@
         );
         return lines.join("\n");
       }
+
+      const principlesSection = document.getElementById("principlesSection");
+      const principlesGrid = document.getElementById("principlesGrid");
+      const principlesCountEl = document.getElementById("principlesCount");
+      const selectedPrinciplesBadge = document.getElementById("selectedPrinciplesBadge");
+      const presetPrinciplesBtn = document.getElementById("presetPrinciplesBtn");
+      const copyPrinciplesBtn = document.getElementById("copyPrinciplesBtn");
+      const clearPrinciplesBtn = document.getElementById("clearPrinciplesBtn");
 
       const cardsGrid = document.getElementById("cardsGrid");
       const archiveList = document.getElementById("archiveList");
@@ -1168,6 +1489,7 @@
       let searchQuery = "";
       let toastTimer = null;
       const customDrafts = new Map();
+      const selectedPrinciples = new Set();
 
       function showToast(message) {
         toastText.textContent = message;
@@ -1222,6 +1544,8 @@
       function categoryClass(cat) {
         if (cat === "align") return "cat-pill cat-align";
         if (cat === "deep") return "cat-pill cat-deep";
+        if (cat === "debug") return "cat-pill cat-debug";
+        if (cat === "quality") return "cat-pill cat-quality";
         return "cat-pill cat-high";
       }
 
@@ -1233,9 +1557,127 @@
         });
       }
 
+      function syncPrinciplesControls() {
+        const count = selectedPrinciples.size;
+        copyPrinciplesBtn.disabled = count === 0;
+        clearPrinciplesBtn.disabled = count === 0;
+        if (count > 0) {
+          selectedPrinciplesBadge.textContent = "已选 " + count + " 条 · 复制模板时自动追加";
+          selectedPrinciplesBadge.classList.remove("hidden");
+        } else {
+          selectedPrinciplesBadge.classList.add("hidden");
+        }
+        document.querySelectorAll("[data-template-copy-label]").forEach(function (span) {
+          span.textContent = count > 0 ? ("复制 + " + count + " 原则") : "一键复制";
+        });
+      }
+
+      function renderPrinciples() {
+        principlesGrid.textContent = "";
+        if (activeFilter === "wisdom") {
+          principlesSection.classList.add("hidden");
+          syncPrinciplesControls();
+          return 0;
+        }
+        principlesSection.classList.remove("hidden");
+
+        const filtered = PRINCIPLES.filter(function (p) {
+          return matchesQuery([p.slug, p.title, p.clause], searchQuery);
+        });
+
+        principlesCountEl.textContent = filtered.length + " 条";
+
+        filtered.forEach(function (p) {
+          const isSelected = selectedPrinciples.has(p.slug);
+          const card = document.createElement("div");
+          card.className = isSelected ? "principle-card selected" : "principle-card";
+          card.setAttribute("role", "button");
+          card.setAttribute("tabindex", "0");
+          card.setAttribute("aria-pressed", isSelected ? "true" : "false");
+
+          const head = document.createElement("div");
+          head.className = "principle-head";
+
+          const left = document.createElement("div");
+          left.className = "principle-check-title";
+
+          const check = document.createElement("span");
+          check.className = "principle-check";
+          check.setAttribute("aria-hidden", "true");
+          check.textContent = "✓";
+
+          const titles = document.createElement("div");
+          titles.className = "principle-titles";
+
+          const titleEl = document.createElement("span");
+          titleEl.className = "principle-title";
+          titleEl.textContent = p.title;
+
+          const slugEl = document.createElement("span");
+          slugEl.className = "principle-slug";
+          slugEl.textContent = p.slug;
+
+          titles.appendChild(titleEl);
+          titles.appendChild(slugEl);
+          left.appendChild(check);
+          left.appendChild(titles);
+
+          const copyOneBtn = document.createElement("button");
+          copyOneBtn.type = "button";
+          copyOneBtn.className = "btn btn-xs";
+          const copyOneSpan = document.createElement("span");
+          copyOneSpan.textContent = "复制";
+          copyOneBtn.appendChild(copyOneSpan);
+
+          copyOneBtn.addEventListener("click", async function (e) {
+            e.stopPropagation();
+            const ok = await copyText(p.clause);
+            if (ok) {
+              markCopied(copyOneBtn, "复制", "已复制原则：" + p.title);
+            } else {
+              showToast("复制失败，请手动复制");
+            }
+          });
+
+          head.appendChild(left);
+          head.appendChild(copyOneBtn);
+
+          const clauseEl = document.createElement("p");
+          clauseEl.className = "principle-clause";
+          clauseEl.textContent = p.clause;
+
+          function toggleSelection() {
+            if (selectedPrinciples.has(p.slug)) {
+              selectedPrinciples.delete(p.slug);
+            } else {
+              selectedPrinciples.add(p.slug);
+            }
+            const nowSelected = selectedPrinciples.has(p.slug);
+            card.classList.toggle("selected", nowSelected);
+            card.setAttribute("aria-pressed", nowSelected ? "true" : "false");
+            syncPrinciplesControls();
+          }
+
+          card.addEventListener("click", toggleSelection);
+          card.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              toggleSelection();
+            }
+          });
+
+          card.appendChild(head);
+          card.appendChild(clauseEl);
+          principlesGrid.appendChild(card);
+        });
+
+        syncPrinciplesControls();
+        return filtered.length;
+      }
+
       function renderTemplates() {
         cardsGrid.textContent = "";
-        if (activeFilter === "wisdom") {
+        if (activeFilter === "wisdom" || activeFilter === "principles") {
           templatesSection.classList.add("hidden");
           return 0;
         }
@@ -1314,7 +1756,10 @@
           copyBtn.type = "button";
           copyBtn.className = "btn btn-sm btn-primary";
           const copySpan = document.createElement("span");
-          copySpan.textContent = "一键复制";
+          copySpan.setAttribute("data-template-copy-label", "");
+          copySpan.textContent = selectedPrinciples.size > 0
+            ? ("复制 + " + selectedPrinciples.size + " 原则")
+            : "一键复制";
           copyBtn.appendChild(copySpan);
 
           textarea.addEventListener("input", function () {
@@ -1342,9 +1787,15 @@
           });
 
           copyBtn.addEventListener("click", async function () {
-            const ok = await copyText(textarea.value);
+            const suffix = buildPrinciplesSuffix(selectedPrinciples);
+            const payload = suffix ? (textarea.value.trimEnd() + "\n\n" + suffix) : textarea.value;
+            const currentLabel = copySpan.textContent;
+            const ok = await copyText(payload);
             if (ok) {
-              markCopied(copyBtn, "一键复制", "已复制模板：" + item.title);
+              const msg = selectedPrinciples.size > 0
+                ? ("已复制模板（已追加 " + selectedPrinciples.size + " 条工程原则）：" + item.title)
+                : ("已复制模板：" + item.title);
+              markCopied(copyBtn, currentLabel, msg);
             } else {
               showToast("复制失败，请手动全选文本框复制");
             }
@@ -1466,15 +1917,43 @@
       }
 
       function renderAll() {
+        const pCount = renderPrinciples();
         const tCount = renderTemplates();
         const wCount = renderArchive();
-        const total = tCount + wCount;
+        const total = pCount + tCount + wCount;
         if (total === 0) {
           emptyState.classList.add("visible");
         } else {
           emptyState.classList.remove("visible");
         }
       }
+
+      // 工程原则组合按钮
+      presetPrinciplesBtn.addEventListener("click", function () {
+        selectedPrinciples.clear();
+        RECOMMENDED_PRINCIPLES.forEach(function (slug) {
+          selectedPrinciples.add(slug);
+        });
+        renderPrinciples();
+        showToast("已选中推荐组合（4 条高频工程原则）");
+      });
+
+      copyPrinciplesBtn.addEventListener("click", async function () {
+        const suffix = buildPrinciplesSuffix(selectedPrinciples);
+        if (!suffix) return;
+        const ok = await copyText(suffix);
+        if (ok) {
+          markCopied(copyPrinciplesBtn, "复制已选后缀", "已复制 " + selectedPrinciples.size + " 条工程原则后缀");
+        } else {
+          showToast("复制失败，请单条复制");
+        }
+      });
+
+      clearPrinciplesBtn.addEventListener("click", function () {
+        selectedPrinciples.clear();
+        renderPrinciples();
+        showToast("已清空工程原则选择");
+      });
 
       // 分段筛选按钮
       document.querySelectorAll(".seg-btn").forEach(function (btn) {
